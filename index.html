@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Well With Woods | Move • Breathe • Rewild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #f7f3ee;
+      --sand:     #e8ddd0;
+      --moss:     #5c6b4a;
+      --sage:     #8a9e76;
+      --sage-lt:  #b6c7a3;
+      --bark:     #6b4f35;
+      --charcoal: #2e2e2e;
+      --midgray:  #666;
+      --white:    #ffffff;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      background: rgba(247, 243, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--moss);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 2px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--moss); background: var(--sand); }
+
+    .nav-links .btn-nav {
+      background: var(--moss);
+      color: var(--white);
+      border-radius: 2px;
+      padding: 0.45rem 1rem;
+    }
+
+    .nav-links .btn-nav:hover { background: var(--bark); color: var(--white); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 5rem;
+      background: var(--cream);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--midgray);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--midgray);
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--moss);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      transition: background 0.25s;
+    }
+
+    .btn-primary:hover { background: var(--bark); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--moss);
+      color: var(--moss);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-outline:hover { background: var(--moss); color: var(--white); }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      background: linear-gradient(160deg, #c8d5b9 0%, #8a9e76 40%, #5c6b4a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-caption {
+      text-align: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+
+    .hero-shape {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 220px;
+      height: 320px;
+      border-radius: 50% 50% 45% 55% / 60% 60% 40% 40%;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-shape2 {
+      position: absolute;
+      top: 30%;
+      left: 55%;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ── TAGLINE BANNER ── */
+    .tagline-banner {
+      background: var(--moss);
+      color: var(--white);
+      text-align: center;
+      padding: 1.25rem 2rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--charcoal);
+    }
+
+    .section-title em { font-style: italic; color: var(--moss); }
+
+    .section-body {
+      font-size: 0.97rem;
+      color: var(--midgray);
+      max-width: 56ch;
+      line-height: 1.85;
+    }
+
+    /* ── SERVICES ── */
+    .services-section { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(92,107,74,0.12);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--sage);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--midgray);
+      line-height: 1.75;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss);
+      text-decoration: none;
+      border-bottom: 1px solid var(--sage-lt);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .service-link:hover { border-color: var(--moss); }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-img-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #b6c7a3 0%, #5c6b4a 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-img-initials {
+      font-family: var(--font-serif);
+      font-size: 6rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 60%;
+      height: 60%;
+      border: 2px solid var(--sage-lt);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .about-text { }
+
+    .about-text .section-body { max-width: 100%; margin-bottom: 1.5rem; }
+
+    .about-specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.75rem 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--sand);
+      color: var(--moss);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+    }
+
+    .youtube-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #FF0000;
+      color: white;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.7rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .youtube-link:hover { background: #cc0000; }
+
+    /* ── APPROACH ── */
+    .approach-section { background: var(--sand); }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .approach-item { text-align: center; padding: 2rem 1.5rem; }
+
+    .approach-number {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--sage-lt);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .approach-item h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .approach-item p {
+      font-size: 0.9rem;
+      color: var(--midgray);
+      line-height: 1.8;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      background: var(--moss);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .testimonial-section .container { max-width: 700px; }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .testimonial-author {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 0.5;
+      color: var(--sage-lt);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    /* ── OFFERINGS HIGHLIGHTS ── */
+    .offerings-section { background: var(--white); }
+
+    .offerings-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+
+    .offerings-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--sand);
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .offering-block {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .offering-block:hover { background: var(--cream); }
+
+    .offering-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+    }
+
+    .offering-block p {
+      font-size: 0.88rem;
+      color: var(--midgray);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--sage); }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .contact-info { }
+
+    .contact-info .section-body { max-width: 100%; margin-bottom: 2rem; }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid var(--sand);
+      border-radius: 50%;
+      color: var(--moss);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .social-link:hover { background: var(--moss); color: var(--white); border-color: var(--moss); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      opacity: 0.45;
+    }
+
+    /* ── MOBILE NAV OVERLAY ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--cream);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding-top: 68px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--moss); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 4rem 2rem; order: 2; }
+      .hero-image { order: 1; min-height: 380px; }
+      .hero-image-placeholder { min-height: 380px; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-accent-box { display: none; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .offerings-header { grid-template-columns: 1fr; gap: 2rem; }
+      .offerings-list { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.25rem; }
+      nav { padding: 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Well With Woods</a>
+  <ul class="nav-links">
+    <li><a href="#wellspring">The Wellspring</a></li>
+    <li><a href="#workplace">The Well Workplace</a></li>
+    <li><a href="#traveler">The Well Traveler</a></li>
+    <li><a href="#community">The Well Community</a></li>
+    <li><a href="#contact" class="btn-nav">Join Email List</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <a href="#wellspring" onclick="this.closest('.mobile-menu').classList.remove('open')">The Wellspring</a>
+  <a href="#workplace" onclick="this.closest('.mobile-menu').classList.remove('open')">The Well Workplace</a>
+  <a href="#traveler" onclick="this.closest('.mobile-menu').classList.remove('open')">The Well Traveler</a>
+  <a href="#community" onclick="this.closest('.mobile-menu').classList.remove('open')">The Well Community</a>
+  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Join Email List</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Compassion-Centered Wellness</p>
+    <h1 class="hero-headline">Elevate change<br /><em>rooted in wellbeing</em></h1>
+    <p class="hero-tagline">Move &bull; Breathe &bull; Rewild</p>
+    <p class="hero-sub">Empowering equity-centered leaders and organizations to embody inner resilience, flow state, and regenerative performance.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Offerings</a>
+      <a href="#about" class="btn-outline">Meet Woods</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-placeholder">
+      <div class="hero-shape"></div>
+      <div class="hero-shape2"></div>
+      <p class="hero-image-caption">Woods Adisa &mdash; Cancun, Mexico</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE BANNER -->
+<div class="tagline-banner">Move &bull; Breathe &bull; Rewild</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Wellness rooted in<br /><em>equity &amp; embodiment</em></h2>
+    <div class="services-grid">
+      <div class="service-card" id="wellspring">
+        <div class="service-icon">🌿</div>
+        <h3>The Wellspring</h3>
+        <p>Private and semi-private classes in gentle yoga, mobility, breathwork, and mindful self-compassion tailored to your individual journey.</p>
+        <a href="#contact" class="service-link">Learn More &rarr;</a>
+      </div>
+      <div class="service-card" id="workplace">
+        <div class="service-icon">🏢</div>
+        <h3>The Well Workplace</h3>
+        <p>Regenerative wellness programs for organizations and athletic teams seeking to build resilient, compassion-centered cultures and peak performance.</p>
+        <a href="#contact" class="service-link">Learn More &rarr;</a>
+      </div>
+      <div class="service-card" id="traveler">
+        <div class="service-icon">✈️</div>
+        <h3>The Well Traveler</h3>
+        <p>Immersive wellness retreat experiences and event services bringing embodied practice to destination gatherings and transformative journeys.</p>
+        <a href="#contact" class="service-link">Learn More &rarr;</a>
+      </div>
+      <div class="service-card" id="community">
+        <div class="service-icon">🤝</div>
+        <h3>The Well Community</h3>
+        <p>Community wellness sessions and group programming designed to foster collective healing, connection, and embodied social justice practices.</p>
+        <a href="#contact" class="service-link">Learn More &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-img-box">
+          <span class="about-img-initials">WA</span>
+        </div>
+        <div class="about-accent-box"></div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Meet Your Guide</p>
+        <h2 class="section-title"><em>Woods Adisa</em><br />she / her</h2>
+        <p class="section-body">
+          Woods is an equity-centered wellness practitioner, movement guide, and embodied social justice facilitator. She specializes in weaving together gentle yoga, mobility work, breathwork, and mindful self-compassion into transformative experiences for leaders and communities.
+        </p>
+        <p class="section-body">
+          Her work invites changemakers and community builders to return to their bodies, cultivate inner resilience, and access regenerative flow states &mdash; so they can sustain meaningful impact in the world without burning out.
+        </p>
+        <div class="about-specialties">
+          <span class="tag">Gentle Yoga</span>
+          <span class="tag">Breathwork</span>
+          <span class="tag">Mobility</span>
+          <span class="tag">Mindful Self-Compassion</span>
+          <span class="tag">Embodied Social Justice</span>
+          <span class="tag">Trauma-Informed</span>
+        </div>
+        <a href="https://www.youtube.com" class="youtube-link" target="_blank" rel="noopener">
+          ▶ Flow with Woods on YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach-section">
+  <div class="container">
+    <p class="section-label" style="text-align:center;">Our Approach</p>
+    <h2 class="section-title" style="text-align:center; margin:0 auto 0.5rem;">The <em>three pillars</em> of practice</h2>
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="approach-number">01</div>
+        <h3>Move</h3>
+        <p>Regenerative movement practices that honor your body's intelligence. From gentle yoga to functional mobility, we meet you where you are.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-number">02</div>
+        <h3>Breathe</h3>
+        <p>Breathwork as a gateway to inner stillness, nervous system regulation, and expanded awareness. Simple, powerful, accessible to all.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-number">03</div>
+        <h3>Rewild</h3>
+        <p>Reclaiming our innate connection to the body, to community, and to the rhythms of nature through embodied, equity-centered practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="container">
+    <span class="quote-mark">&ldquo;</span>
+    <p class="testimonial-quote">
+      Working with Woods has been a genuine commitment to learning and long-term wellbeing. Her sessions offer something rare &mdash; a space where movement, breath, and compassion come together in a way that actually sticks.
+    </p>
+    <p class="testimonial-author">&mdash; Briana &nbsp;|&nbsp; Nashville, TN</p>
+  </div>
+</section>
+
+<!-- OFFERINGS DETAIL -->
+<section class="offerings-section">
+  <div class="container">
+    <div class="offerings-header">
+      <div>
+        <p class="section-label">All Offerings</p>
+        <h2 class="section-title">Ways to work<br /><em>with Woods</em></h2>
+      </div>
+      <p class="section-body">Whether you're an individual seeking personal transformation, a team building resilient culture, or an organization hosting a wellness event, there is a path designed for you.</p>
+    </div>
+    <div class="offerings-list">
+      <div class="offering-block">
+        <h3>Private Classes</h3>
+        <p>One-on-one sessions customized to your goals, pace, and embodied needs. Yoga, breathwork, mobility, or an integrated approach.</p>
+        <a href="#contact" class="service-link">Inquire &rarr;</a>
+      </div>
+      <div class="offering-block">
+        <h3>Athletic Teams</h3>
+        <p>Performance wellness for teams &mdash; integrating regenerative movement, breathwork, and mindset practices to support whole-athlete development.</p>
+        <a href="#contact" class="service-link">Inquire &rarr;</a>
+      </div>
+      <div class="offering-block">
+        <h3>Community Sessions</h3>
+        <p>Group wellness experiences for organizations, ERGs, and community groups rooted in equity, accessibility, and collective care.</p>
+        <a href="#contact" class="service-link">Inquire &rarr;</a>
+      </div>
+      <div class="offering-block">
+        <h3>Event Wellness Services</h3>
+        <p>Bring embodied wellness to your conference, retreat, or company event. Morning movement, breathwork circles, and mindful programming.</p>
+        <a href="#contact" class="service-link">Inquire &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's begin<br /><em>your journey</em></h2>
+        <p class="section-body">
+          Whether you have questions about offerings, want to book a session, or are ready to bring wellness to your organization &mdash; reach out and Woods will be in touch.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          You can also join the email list to receive updates on new offerings, community events, and free resources.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Instagram">&#9678;</a>
+          <a href="#" class="social-link" title="YouTube">&#9654;</a>
+          <a href="#" class="social-link" title="Spotify">&#9835;</a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="How can Woods support you?" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer; text-align:center;">Send Message</button>
+        <p id="form-success" style="display:none; color:var(--moss); font-size:0.9rem; text-align:center;">Thank you! Woods will be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Well With Woods</div>
+    <div class="footer-tagline">Move &bull; Breathe &bull; Rewild</div>
+    <ul class="footer-links">
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 Well With Woods. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+  }
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(e) {
+    const menu = document.querySelector('.mobile-menu');
+    const hamburger = document.querySelector('.nav-hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = '';
+      if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--moss)';
+    });
+  });
+</script>
+</body>
+</html>
